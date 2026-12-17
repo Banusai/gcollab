@@ -92,10 +92,5 @@ frontend/src/
 7. Vote twice in a poll: second attempt is refused.
 8. Report a note from three accounts: it disappears from the wall.
 
-## CodeZero-assisted development log
 
-Fill this in honestly as you go. Only list what you actually did.
 
-| Date | Task | What CodeZero did | What I changed / verified |
-|---|---|---|---|
-| | | | |
