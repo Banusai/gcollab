@@ -143,11 +143,11 @@ To verify the backend is running, open its health endpoint: `/api/health`
 
 | Screen | Screenshot |
 |---|---|
-| Login / Sign up | ![Login](https://drive.google.com/file/d/15QJh55Svx_xCwms_1kYae1edx5eHIbCD/view?usp=drive_link) |
-| Dashboard | ![Dashboard](https://drive.google.com/file/d/1VOn3XhvtQLINSH82-6yRhaWGHHuvOVOf/view?usp=drive_link) |
-| Create Project | ![Create Project](https://drive.google.com/file/d/15QJh55Svx_xCwms_1kYae1edx5eHIbCD/view?usp=drive_link) |
-| Browse Projects & Join Requests | ![Projects](https://drive.google.com/file/d/1XbUdE4S6qhyT7GtTnvLkj-ePjIUaEXk6/view?usp=drive_link) |
-| Community Notice Board | ![Notice Board](https://drive.google.com/file/d/1W3HfRmNLevMGmly5f5qFDJojKffYIPpf/view?usp=drive_link) |
+| Login / Sign up | [View screenshot](https://drive.google.com/file/d/15QJh55Svx_xCwms_1kYae1edx5eHIbCD/view?usp=drive_link) |
+| Dashboard | [View screenshot](https://drive.google.com/file/d/1VOn3XhvtQLINSH82-6yRhaWGHHuvOVOf/view?usp=drive_link) |
+| Create Project | [View screenshot](REPLACE_WITH_CORRECT_LINK) |
+| Browse Projects & Join Requests | [View screenshot](https://drive.google.com/file/d/1XbUdE4S6qhyT7GtTnvLkj-ePjIUaEXk6/view?usp=drive_link) |
+| Community Notice Board | [View screenshot](https://drive.google.com/file/d/1W3HfRmNLevMGmly5f5qFDJojKffYIPpf/view?usp=drive_link) |
 
 ---
 
