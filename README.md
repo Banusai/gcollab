@@ -143,11 +143,11 @@ To verify the backend is running, open its health endpoint: `/api/health`
 
 | Screen | Screenshot |
 |---|---|
-| Login / Sign up | ![Login](screenshots/login.png) |
-| Dashboard | ![Dashboard](screenshots/dashboard.png) |
-| Create Project | ![Create Project](screenshots/create-project.png) |
-| Browse Projects & Join Requests | ![Projects](screenshots/projects.png) |
-| Community Notice Board | ![Notice Board](screenshots/notice-board.png) |
+| Login / Sign up | ![Login](https://drive.google.com/file/d/15QJh55Svx_xCwms_1kYae1edx5eHIbCD/view?usp=drive_link) |
+| Dashboard | ![Dashboard](https://drive.google.com/file/d/1VOn3XhvtQLINSH82-6yRhaWGHHuvOVOf/view?usp=drive_link) |
+| Create Project | ![Create Project](https://drive.google.com/file/d/15QJh55Svx_xCwms_1kYae1edx5eHIbCD/view?usp=drive_link) |
+| Browse Projects & Join Requests | ![Projects](https://drive.google.com/file/d/1XbUdE4S6qhyT7GtTnvLkj-ePjIUaEXk6/view?usp=drive_link) |
+| Community Notice Board | ![Notice Board](https://drive.google.com/file/d/1W3HfRmNLevMGmly5f5qFDJojKffYIPpf/view?usp=drive_link) |
 
 ---
 
