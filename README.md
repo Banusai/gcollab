@@ -1,96 +1,199 @@
-# G-Collab: Connect. Collaborate. Create.
+# G-Collab (GITAM Collab) – Campus Collaboration Platform
 
-A MERN campus collaboration platform with two modules:
+A full-stack MERN web application that helps students connect, form teams, and collaborate on projects.
 
-- **Find Teammates**: student profiles, discovery by skill, project recruitment, join requests, team management.
-- **Community Wall**: a corkboard of sticky notes (thoughts, questions, polls) with reactions, comments, anonymous posting, reporting and drag-to-reposition.
+**Live Application:** https://gcollab-1.onrender.com
+**Backend Health Check:** https://gcollab-bxky.onrender.com/api/health
+**GitHub Repository:** https://github.com/Banusai/gcollab
 
-**Stack:** MongoDB Atlas, Express, React (Vite), Node.js, plain CSS. Supporting: Mongoose, JWT, bcryptjs, dotenv, CORS, Morgan, react-router-dom (client-side routing).
+---
 
-## Run locally
+## 1. Project Name and Description
 
+**G-Collab** is a campus collaboration platform where students can create projects, find teammates, send requests to join projects, and share updates on a common community notice board.
+
+### Problem Statement
+As a fresher, I didn't know anyone on campus, which made it very hard to find teammates for hackathons and college competitions. G-Collab solves this by giving students a single place to showcase their projects and skills and find people to collaborate with.
+
+---
+
+## 2. Features and Functionality
+
+- User registration and login (JWT-based authentication)
+- Project creation and management
+- Project editing
+- Join requests: students browse projects and request to join
+- Community notice board to post and read updates
+- Centralized data storage using MongoDB Atlas
+
+### Main User Workflow
+1. A student signs up or logs in.
+2. They land on the main dashboard.
+3. They create and manage their own projects.
+4. Other students browse available projects and send join requests.
+5. Everyone can post and read updates on the community notice board.
+
+---
+
+## 3. Technologies Used
+
+| Layer | Technology |
+|---|---|
+| Frontend | React.js |
+| Backend | Node.js, Express.js |
+| Database | MongoDB (MongoDB Atlas) with Mongoose |
+| Authentication | JSON Web Tokens (JWT) |
+| Hosting | Render (frontend and backend) |
+| AI Dev Tool | Code0 VS Code Extension |
+
+---
+
+## 4. Application Architecture
+
+G-Collab follows a **client–server architecture**.
+
+```
+React.js (Frontend)
+      │  HTTP / REST API calls
+      ▼
+Node.js + Express.js (Backend)
+  Routes → Middleware (JWT auth) → Controllers → Mongoose Models
+      │
+      ▼
+MongoDB Atlas (Cloud Database)
+```
+
+- **Frontend (React.js):** handles user interaction, page navigation, application data, and UI components. Pages, reusable components, styles, and API calls are kept in separate modules.
+- **Backend (Node.js + Express.js):** handles API requests, application logic, authentication, and authorization.
+- **Database (MongoDB Atlas):** stores user accounts, project information, and community data, accessed through Mongoose.
+
+### Project Structure
+Frontend and backend live in separate folders so changes on one side don't affect the other.
+
+- Backend modules: Routes, Controllers, Database models, Middleware, Configuration and helper utilities
+- Frontend: Pages, reusable components, styles, API calls
+- Deployment-specific values (database connection string, API URLs) are stored in environment variables.
+
+---
+
+## 5. Setup and Installation
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) and npm
+- A [MongoDB Atlas](https://www.mongodb.com/atlas) account (or a local MongoDB instance)
+- Git
+
+### Steps
+
+**1. Clone the repository**
 ```bash
-# 1. Backend
+git clone https://github.com/Banusai/gcollab.git
+cd gcollab
+```
+
+**2. Install backend dependencies**
+```bash
 cd backend
-cp .env.example .env        # fill in MONGODB_URI and JWT_SECRET
 npm install
-npm run dev                 # http://localhost:5000/api/health
+```
 
-# 2. Frontend (new terminal)
-cd frontend
+**3. Install frontend dependencies**
+```bash
+cd ../frontend
 npm install
-npm run dev                 # http://localhost:5173
 ```
 
-Atlas checklist: create a database user, and under Network Access add your IP address (or 0.0.0.0/0 for testing only).
+**4. Configure environment variables**
 
-## Folder structure
+Copy the example environment file in each folder and fill in your own values (see the `.env.example` files in the repository for the exact variable names). Typically these include:
 
+- Backend: MongoDB connection string, JWT secret, server port, allowed frontend origin (CORS)
+- Frontend: the backend API URL
+
+> **Note:** In MongoDB Atlas, make sure your IP address is allowed under *Network Access*.
+
+---
+
+## 6. Running the Application
+
+**Start the backend** (from the `backend` folder):
+```bash
+npm start
 ```
-backend/
-  config/db.js            Mongoose connection
-  models/                 Student, Project, JoinRequest, Note, Comment, Reaction
-  middleware/             auth (JWT), errorHandler
-  controllers/            business logic
-  routes/                 URL -> controller mapping
-  app.js / server.js      Express app / startup
-frontend/src/
-  pages/                  Login, Register, Dashboard, Discover, Projects, ProjectDetail, Wall, Profile
-  components/             Navbar, Tags, StickyNote
-  api.js, auth.jsx        fetch wrapper, auth context
-  styles.css              all styling (corkboard built with CSS gradients, pseudo-elements, SVG noise)
+
+**Start the frontend** (from the `frontend` folder, in a second terminal):
+```bash
+npm start
 ```
 
-## API summary (all except register/login/health need `Authorization: Bearer <token>`)
+Then open the frontend URL shown in the terminal in your browser.
 
-| Method | Path | Purpose |
-|---|---|---|
-| POST | /api/auth/register, /api/auth/login | Create account / log in |
-| GET | /api/auth/me | Current student |
-| GET | /api/students?q=&department= | Discover students |
-| PUT | /api/students/me | Edit own profile |
-| GET/POST | /api/projects | List (search) / create project |
-| GET | /api/projects/mine | My projects, memberships, requests |
-| GET/PUT/DELETE | /api/projects/:id | View / edit (owner) / delete (owner) |
-| POST | /api/projects/:id/join, /leave | Request to join / leave |
-| GET | /api/projects/:id/requests | Pending requests (owner) |
-| PATCH | /api/projects/:id/requests/:rid | Accept or reject (owner) |
-| DELETE | /api/projects/:id/members/:sid | Remove member (owner) |
-| GET/POST | /api/notes | List (?type=) / create note |
-| PUT/DELETE | /api/notes/:id | Edit / delete own note |
-| PATCH | /api/notes/:id/position | Move own note |
-| POST | /api/notes/:id/react, /vote, /report | Reaction, poll vote, report |
-| GET/POST/DELETE | /api/notes/:id/comments[/:cid] | Comments |
+To verify the backend is running, open its health endpoint: `/api/health`
+(live example: https://gcollab-bxky.onrender.com/api/health).
 
-## Security decisions
+> If your scripts differ (for example `npm run dev`), check the `scripts` section of each `package.json`.
 
-- Passwords hashed with bcrypt (cost 10); `select: false` keeps hashes out of query results.
-- JWT signed with `JWT_SECRET`, expires in 7 days. Login returns the same error for unknown email and wrong password.
-- Request bodies are whitelisted field by field (no mass assignment); `email`/`password` are type-checked to block NoSQL operator injection.
-- Authorization is checked on the server for every write (owner-only project actions, author-only note edits).
-- Anonymous notes: the API never sends the author; the client only receives `mine: true/false`.
-- Integrity rules live in the database where possible: unique indexes for email, one join request per student per project, one reaction per student per note; poll voting and request decisions use atomic updates.
-- Notes reported by 3 different students are hidden automatically.
+---
 
-## Known limitations (be upfront about these in the assessment)
+## 7. Screenshots / Demonstration
 
-- No admin role: reported notes are hidden but there is no review screen.
-- A rejected student cannot re-apply to the same project (unique index).
-- The JWT is stored in `localStorage`, which is readable by any injected script (XSS). React escapes output by default, but an httpOnly cookie is stronger.
-- No rate limiting on login, no email verification, no password reset, no automated tests.
-- Only the author can drag a note; positions are stored as % of board width (x) and pixels (y). On phones notes flow in a list and dragging is disabled.
-- Written and syntax-checked, and the frontend builds, but it has not been run against a live Atlas cluster by the author of this scaffold. Run the manual test list below before relying on it.
+**Live demo:** https://gcollab-1.onrender.com
 
-## Manual test list
+<!-- Replace the paths below with your actual screenshots (e.g., put images in a /screenshots folder) -->
 
-1. Register two students (use two browsers or a private window).
-2. Student A posts a project; Student B requests to join; A accepts; B appears in Team.
-3. Register with a duplicate email: expect "already registered".
-4. Call `GET /api/notes` without a token: expect 401.
-5. Post an anonymous note as A; as B inspect the network response and confirm there is no `author`.
-6. B tries `DELETE /api/notes/<A's note id>`: expect 403.
-7. Vote twice in a poll: second attempt is refused.
-8. Report a note from three accounts: it disappears from the wall.
+| Screen | Screenshot |
+|---|---|
+| Login / Sign up | ![Login](screenshots/login.png) |
+| Dashboard | ![Dashboard](screenshots/dashboard.png) |
+| Create Project | ![Create Project](screenshots/create-project.png) |
+| Browse Projects & Join Requests | ![Projects](screenshots/projects.png) |
+| Community Notice Board | ![Notice Board](screenshots/notice-board.png) |
 
+---
 
+## 8. AI Development Experience – Code0
 
+I used the **Code0 VS Code Extension** ([Marketplace link](https://marketplace.visualstudio.com/items?itemName=frigga.code0)) inside VS Code to explore the codebase, plan the UI styling, and plan feature checks.
+
+**How I used it:** Code0 helped speed up exploration and styling work. I did not rely on its output blindly: I checked the actual source files in the repo and manually tested the live workflows on the deployed app.
+
+**Limitation I faced:** My Code0 credits ran out, so some of the suggested UI/dark-theme changes could not be applied or reflected in the live UI.
+
+---
+
+## 9. Specific Tasks Where Code0 Was Used
+
+1. **Application understanding:** Walked through the folder layout, frontend components, routes, backend controllers, models, and middleware to understand how they connect. *Verified by reading the source files directly.*
+2. **UI design improvement:** Mapped out a consistent dark theme and reviewed layout and visual suggestions. *Verified in the frontend app; not fully applied because credits were exhausted.*
+3. **CSS development:** Used while editing `frontend/src/styles.css` (theme variables, background shades, surfaces, text colours, accent colours). *Verified by inspecting the stylesheet; changes are not fully reflected in the UI because credits ran out.*
+4. **Codebase relationship analysis:** Used Code0's Graph view to trace links between frontend and backend modules (routes, controllers, models, utilities). *Cross-checked against the real directories and files.*
+5. **Testing and verification planning:** Drafted a checklist covering routes and core features. *I then manually tested sign-up, login, project creation, project edits, data persistence, and join requests on the deployed app.*
+
+---
+
+## Debugging and Deployment Notes
+
+While deploying, I resolved issues with:
+- MongoDB Atlas connection strings and network access
+- Deploying the backend service on Render
+- Pointing frontend API calls to the live backend
+- CORS rules between frontend and backend origins
+- Client-side routing and Render deployment settings
+- JavaScript syntax errors on the backend
+
+## Known Limitations
+
+- No automated test suite yet.
+- Community comments, reactions, and polls still need final end-to-end verification.
+- Database persistence was verified manually on the tested flows, not through automated integration tests.
+
+## Future Improvements
+
+- Add automated unit and integration tests
+- Finish verification of community comments, reactions, and polls
+
+---
+
+## Author
+
+**Banusai** – https://github.com/Banusai
